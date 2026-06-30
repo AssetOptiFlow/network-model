@@ -1,0 +1,22 @@
+# Regenerable data — never committed (same discipline as V1's ignored exports)
+data/          # raw LINZ GeoPackage (~180 MB South Island Primary Parcels) + any source data
+output/        # generated JSON contracts + derived GeoPackage views
+
+# uv / Python environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+uv.lock        # solo repo; keep environment reproducible locally, not pinned in VCS
+               # (remove this line if you later want the lock committed for reproducibility)
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep the empty tracked dirs around (data/ and output/ are ignored but should exist)
+!data/.gitkeep
+!output/.gitkeep

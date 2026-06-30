@@ -1,0 +1,36 @@
+[project]
+name = "netmodel"
+version = "0.1.0"
+description = "Synthetic NZ electricity distribution-network reliability simulator (V2: realistic-network planning tool)"
+readme = "README.md"
+requires-python = ">=3.13"
+
+# Locked tooling stack (see README for the decision record).
+# GIS underlay (GDAL/GEOS/PROJ) ships INSIDE these wheels — no system libs, no conda.
+dependencies = [
+    "geopandas>=1.1",   # GeoDataFrames; defaults its I/O to pyogrio
+    "shapely>=2.1",     # geometry ops; bundles GEOS; native STRtree (no rtree needed)
+    "pyproj>=3.7",      # CRS / reprojection; bundles PROJ
+    "pyogrio>=0.13",    # fast vector I/O; bundles GDAL (replaces fiona)
+    "networkx>=3.0",    # road graph + radial tree + routing (carried from V1)
+    "matplotlib>=3.8",  # static charts for the stats readout (D5)
+]
+
+# Deliberately NOT included, and why:
+#   fiona  - pyogrio is geopandas' default I/O engine now; fiona only adds an extra
+#            GDAL-linked dependency for formats we won't touch.
+#   rtree  - shapely 2.x has a native STRtree; geopandas spatial joins no longer need it.
+#   osmnx  - built for OpenStreetMap; would fight LINZ-derived / generated roads.
+#   igraph - C-backed graph speed we don't need at one-network scale; networkx is ample.
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/netmodel"]
