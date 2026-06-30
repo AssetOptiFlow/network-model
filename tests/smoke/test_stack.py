@@ -21,7 +21,7 @@ Run:  uv run python tests/smoke/test_stack.py
 from pathlib import Path
 
 NZTM = 2193  # EPSG code for NZGD2000 / New Zealand Transverse Mercator 2000
-PARCELS = Path("data/south_island_parcels.gpkg")  # optional real LINZ file
+PARCELS = Path("data/nz-primary-parcels.gpkg")  # optional real LINZ file
 
 
 def assert_nztm(gdf, where: str):
@@ -47,7 +47,7 @@ def check_real_parcels():
     # A small bbox somewhere on the South Island, in WGS84 lon/lat, just to prove
     # clip-on-read. Adjust to wherever your data actually covers.
     # (minx, miny, maxx, maxy) — a ~2 km box near Dunedin.
-    bbox_wgs84 = (170.45, -45.92, 170.52, -45.86)
+    bbox_wgs84 = (176.13, -37.72, 176.20, -37.66)
 
     # pyogrio honours bbox at read time -> the 180 MB file is never fully loaded.
     gdf = gpd.read_file(PARCELS, bbox=bbox_wgs84)
